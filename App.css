@@ -1,0 +1,187 @@
+/* One Piece Dark Cinematic Portfolio Styles */
+.App { min-height: 100vh; background: #05030a; }
+
+/* Typography helpers */
+.font-pirata { font-family: 'Pirata One', 'Cinzel Decorative', serif; letter-spacing: 0.02em; }
+.font-cinzel { font-family: 'Cinzel', serif; letter-spacing: 0.08em; }
+.font-elite  { font-family: 'Special Elite', 'Courier New', monospace; }
+
+/* Color tokens as utility */
+.text-gold { color: #d4af37; }
+.text-crimson { color: #b8202e; }
+.text-ocean { color: #3d6fa8; }
+.bg-abyss { background: #05030a; }
+.bg-deep-purple { background: #2a0f3a; }
+.border-gold { border-color: #d4af37; }
+
+/* Cinematic vignette overlay */
+.vignette::before {
+  content: "";
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,0.75) 100%);
+}
+
+/* Fog layers */
+.fog {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(1200px 400px at 20% 30%, rgba(74,26,92,0.25), transparent 60%),
+    radial-gradient(900px 300px at 80% 70%, rgba(10,37,64,0.35), transparent 60%),
+    radial-gradient(700px 260px at 50% 100%, rgba(139,10,26,0.18), transparent 65%);
+  animation: fogDrift 22s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+@keyframes fogDrift {
+  0% { transform: translate3d(-2%, 0, 0); opacity: 0.85; }
+  100% { transform: translate3d(2%, -1%, 0); opacity: 1; }
+}
+
+/* Subtle grain */
+.grain::after {
+  content: "";
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.08;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Rotating aura around profile image */
+.aura-ring {
+  position: absolute; inset: -18px; border-radius: 9999px; pointer-events: none;
+  background:
+    conic-gradient(from 0deg,
+      rgba(212,175,55,0) 0deg,
+      rgba(212,175,55,0.9) 40deg,
+      rgba(139,10,26,0.9) 120deg,
+      rgba(74,26,92,0.9) 210deg,
+      rgba(61,111,168,0.9) 290deg,
+      rgba(212,175,55,0) 360deg);
+  filter: blur(6px);
+  animation: spin 9s linear infinite;
+  opacity: 0.9;
+}
+.aura-ring.slow { animation-duration: 18s; inset: -34px; opacity: 0.55; filter: blur(14px); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Pulse glow */
+.pulse-glow {
+  box-shadow:
+    0 0 0 2px rgba(212,175,55,0.35),
+    0 0 40px 6px rgba(139,10,26,0.45),
+    0 0 120px 20px rgba(74,26,92,0.35);
+  animation: pulseGlow 3.6s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0%,100% { box-shadow: 0 0 0 2px rgba(212,175,55,0.35), 0 0 40px 6px rgba(139,10,26,0.45), 0 0 120px 20px rgba(74,26,92,0.35); }
+  50%     { box-shadow: 0 0 0 2px rgba(212,175,55,0.6),  0 0 55px 10px rgba(139,10,26,0.6),  0 0 160px 26px rgba(74,26,92,0.45); }
+}
+
+/* Ocean waves */
+.waves { position: absolute; left: 0; right: 0; bottom: 0; height: 140px; overflow: hidden; pointer-events: none; }
+.wave {
+  position: absolute; left: -50%; right: -50%; bottom: 0; height: 100%;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 140' preserveAspectRatio='none'><path d='M0,80 C200,140 400,20 600,80 C800,140 1000,20 1200,80 L1200,140 L0,140 Z' fill='%230a2540' fill-opacity='0.6'/></svg>") repeat-x;
+  background-size: 1200px 140px;
+  animation: waveMove 14s linear infinite;
+  opacity: 0.8;
+}
+.wave.w2 { animation-duration: 22s; opacity: 0.5; transform: translateY(10px); filter: hue-rotate(320deg); }
+.wave.w3 { animation-duration: 32s; opacity: 0.35; transform: translateY(22px); filter: hue-rotate(280deg) brightness(0.7); }
+@keyframes waveMove {
+  0% { background-position-x: 0; }
+  100% { background-position-x: 1200px; }
+}
+
+/* Particle stars / embers */
+.ember {
+  position: absolute; width: 3px; height: 3px; border-radius: 9999px;
+  background: radial-gradient(circle, rgba(212,175,55,0.95), rgba(212,175,55,0) 70%);
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translateY(-120vh) translateX(30px); opacity: 0; }
+}
+
+/* Bounty poster paper */
+.bounty-paper {
+  position: relative;
+  background:
+    radial-gradient(ellipse at top, rgba(255,215,120,0.08), transparent 60%),
+    linear-gradient(180deg, #2a1a0a 0%, #1a0d05 100%);
+  border: 1px solid rgba(212,175,55,0.35);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6), inset 0 0 60px rgba(139,10,26,0.25);
+}
+.bounty-paper::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.35  0 0 0 0 0.15  0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+  opacity: 0.35; mix-blend-mode: overlay;
+}
+.bounty-paper::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(0,0,0,0.9), transparent 18%),
+    radial-gradient(circle at 95% 5%, rgba(0,0,0,0.9), transparent 20%),
+    radial-gradient(circle at 5% 95%, rgba(0,0,0,0.9), transparent 22%),
+    radial-gradient(circle at 95% 92%, rgba(0,0,0,0.9), transparent 22%);
+  mix-blend-mode: multiply;
+}
+
+/* Anime-style photo filter */
+.anime-filter {
+  filter:
+    contrast(1.4) saturate(1.9) brightness(1.05)
+    drop-shadow(0 0 12px rgba(139,10,26,0.5));
+}
+.anime-overlay {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(212,175,55,0.25), transparent 45%),
+    radial-gradient(circle at 70% 75%, rgba(139,10,26,0.35), transparent 45%),
+    linear-gradient(135deg, rgba(74,26,92,0.35), rgba(10,37,64,0.35));
+  mix-blend-mode: color;
+  opacity: 0.95;
+}
+.anime-lines {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,0.06) 0 2px,
+    transparent 2px 6px
+  );
+  mix-blend-mode: overlay;
+}
+
+/* Hover lift */
+.lift { transition: transform 420ms ease, box-shadow 420ms ease, border-color 420ms ease; }
+.lift:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 30px 60px rgba(139,10,26,0.35), 0 0 0 1px rgba(212,175,55,0.4); }
+
+/* Buttons */
+.btn-gold {
+  background: linear-gradient(180deg, #2a1a0a 0%, #1a0d05 100%);
+  border: 1px solid #d4af37; color: #f6d98b;
+  transition: transform 200ms ease, box-shadow 300ms ease, background 300ms ease, color 200ms ease;
+  box-shadow: inset 0 0 0 1px rgba(212,175,55,0.15), 0 10px 30px rgba(139,10,26,0.2);
+}
+.btn-gold:hover { background: linear-gradient(180deg, #3a240f 0%, #24130a 100%); box-shadow: 0 0 0 1px #d4af37, 0 10px 30px rgba(212,175,55,0.35); }
+.btn-ghost {
+  background: transparent; border: 1px solid rgba(212,175,55,0.35); color: #e7e2d6;
+  transition: border-color 200ms ease, color 200ms ease, background 200ms ease;
+}
+.btn-ghost:hover { border-color: #d4af37; color: #f6d98b; background: rgba(212,175,55,0.06); }
+
+/* Divider */
+.divider-sea { position: relative; height: 1px; background: linear-gradient(90deg, transparent, rgba(212,175,55,0.5), transparent); }
+
+/* Pirate-mode overrides */
+.pirate-mode { filter: saturate(1.15) contrast(1.05); }
+.pirate-mode .crimson-flare { background: radial-gradient(ellipse at 50% 0%, rgba(139,10,26,0.45), transparent 60%); }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 700ms ease, transform 700ms ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* Compass spin */
+.compass { animation: spin 26s linear infinite; }
+
+:focus-visible { outline: 2px solid #d4af37; outline-offset: 2px; }

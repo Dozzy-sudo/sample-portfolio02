@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Pirata+One&family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Special+Elite&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #05030a;
+  color: #e7e2d6;
+  overflow-x: hidden;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+::selection {
+  background: rgba(139, 10, 26, 0.55);
+  color: #f6d98b;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #05030a; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4a1a5c 0%, #8b0a1a 100%);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+
+@layer base {
+  :root {
+    --background: 258 60% 4%;
+    --foreground: 40 30% 88%;
+    --card: 258 50% 6%;
+    --card-foreground: 40 30% 88%;
+    --popover: 258 50% 6%;
+    --popover-foreground: 40 30% 88%;
+    --primary: 42 60% 53%;
+    --primary-foreground: 258 60% 4%;
+    --secondary: 283 55% 22%;
+    --secondary-foreground: 40 30% 88%;
+    --muted: 258 30% 12%;
+    --muted-foreground: 40 10% 65%;
+    --accent: 352 82% 28%;
+    --accent-foreground: 40 30% 88%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 30% 88%;
+    --border: 283 30% 18%;
+    --input: 283 30% 18%;
+    --ring: 42 60% 53%;
+    --radius: 0.5rem;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+}
